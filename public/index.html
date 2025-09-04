@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HookHunT</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>HOOKHUNT</h1>
+    <p class="subtitle">Search songs (iTunes), play preview clips, and view lyrics.</p>
+
+    <form id="search-form" class="search-row" autocomplete="off">
+      <input
+        id="query"
+        type="text"
+        placeholder="Search songs or artists..."
+      />
+      <button type="submit" aria-label="Search">Search</button>
+    </form>
+
+    <div id="status" class="status" aria-live="polite"></div>
+    <div id="recent" class="chips" aria-label="Recent searches"></div>
+  </header>
+
+  <main class="container">
+    <section id="results" class="grid" aria-label="Search results"></section>
+  </main>
+
+  <section class="container" id="home">
+    
+    <div class="chips" id="genreChips" aria-label="Genres"></div>
+
+    <h3 style="margin-top:16px;">POPULAR NOW</h3>
+    <div id="popularGrid" class="grid" aria-label="Popular songs"></div>
+  </section>
+
+  <footer class="player-bar" id="playerBar" hidden>
+    <div class="player-meta">
+      <img id="playerArt" >
+      <div>
+        <div id="playerTitle" class="bold"></div>
+        <div id="playerArtist" class="muted"></div>
+      </div>
+    </div>
+    <audio id="audio" controls aria-label="Audio preview player"></audio>
+  </footer>
+
+  <div
+    id="lyricsModal"
+    class="modal"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lyricsTitle"
+    aria-describedby="lyricsText"
+  >
+    <div class="modal-content" role="document">
+      <div class="modal-header">
+        <div>
+          <div id="lyricsTitle" class="bold"></div>
+          <div id="lyricsArtist" class="muted small"></div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button id="copyLyrics" type="button" class="secondary" aria-label="Copy lyrics">Copy</button>
+          <button id="closeLyrics" type="button" class="secondary" aria-label="Close lyrics">Close</button>
+        </div>
+      </div>
+      <pre id="lyricsText" class="lyrics"></pre>
+    </div>
+  </div>
+
+<script>
+  (function () {
+    const key = 'theme';
+    const saved = localStorage.getItem(key);
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const shouldDark = (saved ?? (prefersDark ? 'dark' : 'light')) === 'dark';
+    if (shouldDark) document.documentElement.classList.add('dark');
+  })();
+</script>
+
+  <script src="./app.js?v=11"></script>
+</body>
+</html>
